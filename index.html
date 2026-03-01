@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متممون العقارية - تسجيل اهتمام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B4D3E;
+            --primary-light: #2A7A5F;
+            --primary-dark: #0F2E25;
+            --gold: #C9A84C;
+            --gold-light: #E0C472;
+            --gold-dark: #A88A30;
+            --bg-cream: #F7F3ED;
+            --text-dark: #1A1A1A;
+            --text-muted: #6B7280;
+            --border: #E5E1DB;
+            --success: #10B981;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(145deg, #0F2E25 0%, #1B4D3E 40%, #2A7A5F 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+            animation: float 12s ease-in-out infinite;
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes scaleIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        .delay-1{animation-delay:.1s;opacity:0} .delay-2{animation-delay:.2s;opacity:0}
+        .delay-3{animation-delay:.3s;opacity:0} .delay-4{animation-delay:.4s;opacity:0} .delay-5{animation-delay:.5s;opacity:0}
+        .animate-fade-up{animation:fadeUp .7s ease-out forwards}
+        .animate-scale-in{animation:scaleIn .5s ease-out forwards}
+
+        .pattern-overlay {
+            position:absolute; inset:0; opacity:0.03;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,0.5) 30px, rgba(255,255,255,0.5) 31px);
+        }
+
+        .card {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px 45px;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            box-shadow: var(--shadow-xl), 0 0 80px rgba(201,168,76,0.1);
+            border: 1px solid rgba(201,168,76,0.15);
+        }
+
+        .logo-wrapper { text-align:center; margin-bottom:30px; }
+        .logo-wrapper img { height:70px; object-fit:contain; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.1)); }
+
+        .form-title {
+            font-family:'Cairo',sans-serif; font-size:1.6rem; font-weight:800;
+            color:var(--primary); text-align:center; margin-bottom:6px;
+        }
+        .form-subtitle {
+            text-align:center; color:var(--text-muted); font-size:0.95rem;
+            margin-bottom:32px; font-weight:400;
+        }
+
+        .project-badge {
+            display:flex; align-items:center; gap:8px; justify-content:center;
+            background:linear-gradient(135deg, var(--primary), var(--primary-light));
+            color:white; padding:10px 24px; border-radius:50px;
+            font-size:0.95rem; font-weight:700; width:fit-content;
+            margin:0 auto 28px; box-shadow:0 4px 15px rgba(27,77,62,0.3);
+        }
+        .project-badge svg { flex-shrink:0; }
+
+        .villa-badge {
+            display:flex; align-items:center; gap:6px; justify-content:center;
+            background:rgba(201,168,76,0.12); color:var(--gold-dark);
+            padding:6px 18px; border-radius:50px; font-size:0.88rem;
+            font-weight:600; width:fit-content; margin:-16px auto 28px;
+        }
+
+        .form-group { margin-bottom:20px; }
+        .form-group label { display:block; font-weight:600; font-size:0.9rem; color:var(--text-dark); margin-bottom:8px; }
+        .form-group input, .form-group textarea {
+            width:100%; padding:14px 18px; border:2px solid var(--border);
+            border-radius:var(--radius-sm); font-family:'Tajawal',sans-serif;
+            font-size:1rem; transition:all .3s; background:var(--bg-cream); color:var(--text-dark);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline:none; border-color:var(--gold);
+            box-shadow:0 0 0 4px rgba(201,168,76,0.15); background:white;
+        }
+        .form-group input::placeholder { color:#B0ADA8; }
+
+        .btn-primary {
+            display:flex; align-items:center; justify-content:center; gap:8px;
+            width:100%; padding:16px; border:none; border-radius:var(--radius);
+            font-family:'Tajawal',sans-serif; font-size:1.1rem; font-weight:700;
+            cursor:pointer; transition:all .3s;
+            background:linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            color:var(--primary-dark); box-shadow:0 4px 20px rgba(201,168,76,0.4);
+            background-size:200% auto;
+        }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,168,76,0.5); background-position:right center; }
+
+        .success-message { display:none; text-align:center; padding:30px 20px; }
+        .check-circle {
+            width:80px; height:80px; background:linear-gradient(135deg, var(--success), #34D399);
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+            margin:0 auto 20px; box-shadow:0 8px 30px rgba(16,185,129,0.3);
+        }
+        .check-circle svg { width:40px; height:40px; color:white; }
+        .success-message h3 { font-family:'Cairo',sans-serif; font-size:1.4rem; color:var(--primary); margin-bottom:10px; }
+        .success-message p { color:var(--text-muted); }
+
+        .error-page { text-align:center; color:white; }
+        .error-page h2 { font-family:'Cairo',sans-serif; font-size:1.8rem; margin-bottom:10px; }
+        .error-page p { opacity:0.7; margin-bottom:24px; }
+        .error-page a { color:var(--gold-light); text-decoration:none; font-weight:600; }
+
+        .admin-link {
+            position:fixed; bottom:20px; left:20px; color:rgba(255,255,255,0.2);
+            font-size:0.75rem; text-decoration:none; z-index:10; transition:color .3s;
+        }
+        .admin-link:hover { color:rgba(255,255,255,0.6); }
+
+        @media(max-width:520px) { .card { padding:35px 25px; } }
+    </style>
+</head>
+<body>
+    <div class="pattern-overlay"></div>
+
+    <!-- Error Page (hidden by default) -->
+    <div id="errorPage" class="error-page" style="display:none;">
+        <svg width="80" height="80" fill="none" stroke="rgba(255,255,255,0.3)" viewBox="0 0 24 24" style="margin-bottom:20px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <h2>الصفحة غير موجودة</h2>
+        <p>الرابط غير صحيح أو تم حذف هذا النموذج</p>
+        <a href="admin.html">الذهاب للوحة التحكم ←</a>
+    </div>
+
+    <!-- Form Card -->
+    <div id="formCard" class="card animate-scale-in" style="display:none;">
+        <div class="logo-wrapper animate-fade-up delay-1">
+            <img src="https://mutamimon.net/wp-content/uploads/2023/10/SL-3.png" alt="متممون العقارية">
+        </div>
+        <h2 class="form-title animate-fade-up delay-2">نموذج إبداء الاهتمام</h2>
+        <p class="form-subtitle animate-fade-up delay-2">سجّل اهتمامك الآن واحصل على أفضل العروض</p>
+        
+        <div id="projectBadge" class="project-badge animate-fade-up delay-3" style="display:none;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <span id="projectBadgeName"></span>
+        </div>
+        <div id="villaBadge" class="villa-badge animate-fade-up delay-3" style="display:none;">
+            🏠 <span id="villaBadgeName"></span>
+        </div>
+
+        <form id="interestForm" onsubmit="submitInterest(event)">
+            <div class="form-group animate-fade-up delay-3">
+                <label>الاسم الكامل *</label>
+                <input type="text" id="clientName" placeholder="أدخل اسمك الكامل" required>
+            </div>
+            <div class="form-group animate-fade-up delay-3">
+                <label>رقم الجوال *</label>
+                <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" required dir="ltr" style="text-align:right;">
+            </div>
+            <div class="form-group animate-fade-up delay-4">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="clientEmail" placeholder="example@email.com" dir="ltr" style="text-align:right;">
+            </div>
+            <div class="form-group animate-fade-up delay-4">
+                <label>ملاحظات</label>
+                <textarea id="clientNotes" rows="3" placeholder="أي ملاحظات إضافية..." style="resize:vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn-primary animate-fade-up delay-5">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                تسجيل الاهتمام
+            </button>
+        </form>
+
+        <div id="successMsg" class="success-message">
+            <div class="check-circle animate-scale-in">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3>تم التسجيل بنجاح!</h3>
+            <p>شكراً لاهتمامك، سيتم التواصل معك قريباً</p>
+        </div>
+    </div>
+
+    <a href="admin.html" class="admin-link">لوحة التحكم</a>
+
+<script>
+const DB = {
+    get(key) { try { return JSON.parse(localStorage.getItem('mtm_' + key)) || []; } catch { return []; } },
+    set(key, val) { localStorage.setItem('mtm_' + key, JSON.stringify(val)); }
+};
+
+let currentForm = null;
+
+function init() {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('p');
+
+    if (!slug) {
+        // No slug = show error or generic
+        document.getElementById('errorPage').style.display = 'block';
+        return;
+    }
+
+    const forms = DB.get('forms');
+    const form = forms.find(f => f.slug === slug);
+
+    if (!form) {
+        document.getElementById('errorPage').style.display = 'block';
+        return;
+    }
+
+    currentForm = form;
+    document.getElementById('formCard').style.display = 'block';
+
+    if (form.projectName) {
+        document.getElementById('projectBadge').style.display = 'flex';
+        document.getElementById('projectBadgeName').textContent = form.projectName;
+    }
+    if (form.villaNumber) {
+        document.getElementById('villaBadge').style.display = 'flex';
+        document.getElementById('villaBadgeName').textContent = 'وحدة: ' + form.villaNumber;
+    }
+    if (form.formTitle) {
+        document.querySelector('.form-title').textContent = form.formTitle;
+    }
+
+    // Track view
+    form.views = (form.views || 0) + 1;
+    const idx = forms.findIndex(f => f.id === form.id);
+    forms[idx] = form;
+    DB.set('forms', forms);
+}
+
+function submitInterest(e) {
+    e.preventDefault();
+
+    const submissions = DB.get('submissions');
+    submissions.push({
+        id: 'SUB-' + Date.now(),
+        formId: currentForm.id,
+        formSlug: currentForm.slug,
+        projectName: currentForm.projectName || '',
+        villaNumber: currentForm.villaNumber || '',
+        contactPerson: currentForm.contactPerson || '',
+        name: document.getElementById('clientName').value,
+        phone: document.getElementById('clientPhone').value,
+        email: document.getElementById('clientEmail').value,
+        notes: document.getElementById('clientNotes').value,
+        status: 'جديد',
+        date: new Date().toISOString()
+    });
+    DB.set('submissions', submissions);
+
+    document.getElementById('interestForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+}
+
+init();
+</script>
+</body>
+</html>
